@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reading Room - Dark Mode Toggle</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body id="mainBody" class="bg-white text-black transition-colors duration-300 min-h-screen flex items-center justify-center">
+    <div class="text-center">
+        <h1 class="text-4xl font-bold mb-6">📖 The Reading Room</h1>
+        <p class="text-lg mb-8 max-w-md">
+            Welcome to your digital reading space. Enjoy your reading experience 
+            in comfortable lighting tailored to your preference.
+        </p>
+        <button id="toggleBtn" class="px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors duration-300">
+            Turn Off Lights
+        </button>
+    </div>
+
+    <script>
+        // Get references to DOM elements
+        const mainBody = document.getElementById("mainBody");
+        const toggleBtn = document.getElementById("toggleBtn");
+
+        // State variable to track if lights are on or off
+        // true = lights are ON (default white background)
+        // false = lights are OFF (dark mode)
+        let isLightOn = true;
+
+        // Function to toggle dark mode
+        function toggleLights() {
+            // Toggle the state
+            isLightOn = !isLightOn;
+
+            // Use classList.toggle() to add/remove Tailwind classes
+            // Dark mode classes
+            mainBody.classList.toggle("bg-slate-900");
+            mainBody.classList.toggle("text-white");
+            
+            // Light mode classes (already set in HTML, but we toggle them)
+            mainBody.classList.toggle("bg-white");
+            mainBody.classList.toggle("text-black");
+
+            // Change button text based on state
+            if (isLightOn) {
+                toggleBtn.innerText = "Turn Off Lights";
+            } else {
+                toggleBtn.innerText = "Turn On Lights";
+            }
+        }
+
+        // Add event listener to button
+        toggleBtn.addEventListener("click", toggleLights);
+    </script>
+</body>
+</html>
